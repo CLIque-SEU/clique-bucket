@@ -1,52 +1,52 @@
 {
-    "version": "0.7.8",
-    "description": "Velotype — block-based Markdown editor with live preview (CLIque flavor)",
-    "homepage": "https://github.com/CLIque-SEU/velotype",
-    "license": "Apache-2.0",
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/CLIque-SEU/velotype/releases/download/v0.7.8/velotype-v0.7.8-windows-x86_64.zip",
-            "hash": "2fb27c241f56968483fc2aa449f7a22c5f58007fbe744c0acbfd5eedf5b7be22"
-        }
-    },
-    "installer": {
-        "script": [
-            "$reg = 'HKCU:\\Software\\Classes'",
-            "New-Item -Path \"$reg\\Velotype.Markdown\\shell\\open\\command\" -Force | Out-Null",
-            "Set-ItemProperty -Path \"$reg\\Velotype.Markdown\" -Name '(Default)' -Value 'Velotype Markdown Document'",
-            "Set-ItemProperty -Path \"$reg\\Velotype.Markdown\\shell\\open\\command\" -Name '(Default)' -Value ('\"' + \"$dir\\velotype.exe\" + '\" \"%1\"')",
-            "New-Item -Path \"$reg\\.md\\OpenWithProgids\" -Force | Out-Null",
-            "Set-ItemProperty -Path \"$reg\\.md\\OpenWithProgids\" -Name 'Velotype.Markdown' -Value '' -Type String",
-            "New-Item -Path \"$reg\\.markdown\\OpenWithProgids\" -Force | Out-Null",
-            "Set-ItemProperty -Path \"$reg\\.markdown\\OpenWithProgids\" -Name 'Velotype.Markdown' -Value '' -Type String"
-        ]
-    },
-    "uninstaller": {
-        "script": [
-            "$reg = 'HKCU:\\Software\\Classes'",
-            "if ((Get-ItemProperty -Path \"$reg\\.md\" -ErrorAction SilentlyContinue).'(Default)' -eq 'Velotype.Markdown') {",
-            "    Remove-Item -Path \"$reg\\.md\" -Recurse -Force",
-            "}",
-            "Remove-Item -Path \"$reg\\Velotype.Markdown\" -Recurse -Force -ErrorAction SilentlyContinue"
-        ]
-    },
-    "bin": "velotype.exe",
-    "shortcuts": [
-        [
-            "velotype.exe",
-            "Velotype"
-        ]
-    ],
-    "checkver": "github",
-    "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/CLIque-SEU/velotype/releases/download/v$version/velotype-v$version-windows-x86_64.zip",
-                "hash": {
-                    "url": "https://github.com/CLIque-SEU/velotype/releases/download/v$version/SHA256SUMS",
-                    "regex": "([a-fA-F0-9]{64})\\s+velotype-v$version-windows-x86_64\\.zip"
-                }
-            }
-        }
+  "version": "0.7.8",
+  "description": "Velotype — block-based Markdown editor with live preview (CLIque flavor)",
+  "homepage": "https://github.com/CLIque-SEU/velotype",
+  "license": "Apache-2.0",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/CLIque-SEU/velotype/releases/download/v0.7.8/velotype-v0.7.8-windows-x86_64.zip",
+      "hash": "2fb27c241f56968483fc2aa449f7a22c5f58007fbe744c0acbfd5eedf5b7be22"
     }
+  },
+  "installer": {
+    "script": [
+      "$reg = 'HKCU:\\Software\\Classes'",
+      "New-Item -Path \"$reg\\Velotype.Markdown\\shell\\open\\command\" -Force | Out-Null",
+      "Set-ItemProperty -Path \"$reg\\Velotype.Markdown\" -Name '(Default)' -Value 'Velotype Markdown Document'",
+      "Set-ItemProperty -Path \"$reg\\Velotype.Markdown\\shell\\open\\command\" -Name '(Default)' -Value ('\"' + \"$dir\\velotype.exe\" + '\" \"%1\"')",
+      "New-Item -Path \"$reg\\.md\\OpenWithProgids\" -Force | Out-Null",
+      "Set-ItemProperty -Path \"$reg\\.md\\OpenWithProgids\" -Name 'Velotype.Markdown' -Value '' -Type String",
+      "New-Item -Path \"$reg\\.markdown\\OpenWithProgids\" -Force | Out-Null",
+      "Set-ItemProperty -Path \"$reg\\.markdown\\OpenWithProgids\" -Name 'Velotype.Markdown' -Value '' -Type String"
+    ]
+  },
+  "uninstaller": {
+    "script": [
+      "$reg = 'HKCU:\\Software\\Classes'",
+      "if ((Get-ItemProperty -Path \"$reg\\.md\" -ErrorAction SilentlyContinue).'(Default)' -eq 'Velotype.Markdown') {",
+      "    Remove-Item -Path \"$reg\\.md\" -Recurse -Force",
+      "}",
+      "Remove-Item -Path \"$reg\\Velotype.Markdown\" -Recurse -Force -ErrorAction SilentlyContinue"
+    ]
+  },
+  "bin": "velotype.exe",
+  "shortcuts": [
+    [
+      "velotype.exe",
+      "Velotype"
+    ]
+  ],
+  "checkver": "github",
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/CLIque-SEU/velotype/releases/download/v$version/velotype-v$version-windows-x86_64.zip",
+        "hash": {
+          "url": "https://github.com/CLIque-SEU/velotype/releases/download/v$version/SHA256SUMS",
+          "regex": "([a-fA-F0-9]{64})\\s+velotype-v$version-windows-x86_64\\.zip"
+        }
+      }
+    }
+  }
 }
