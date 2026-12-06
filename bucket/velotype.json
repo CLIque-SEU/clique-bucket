@@ -14,7 +14,7 @@
             "$reg = 'HKCU:\\Software\\Classes'",
             "New-Item -Path \"$reg\\Velotype.Markdown\\shell\\open\\command\" -Force | Out-Null",
             "Set-ItemProperty -Path \"$reg\\Velotype.Markdown\" -Name '(Default)' -Value 'Velotype Markdown Document'",
-            "Set-ItemProperty -Path \"$reg\\Velotype.Markdown\\shell\\open\\command\" -Name '(Default)' -Value \"\\\"$dir\\velotype.exe\\\" \\\"%1\\\"\"",
+            "Set-ItemProperty -Path \"$reg\\Velotype.Markdown\\shell\\open\\command\" -Name '(Default)' -Value ('\"' + \"$dir\\velotype.exe\" + '\" \"%1\"')",
             "New-Item -Path \"$reg\\.md\\OpenWithProgids\" -Force | Out-Null",
             "Set-ItemProperty -Path \"$reg\\.md\\OpenWithProgids\" -Name 'Velotype.Markdown' -Value '' -Type String",
             "New-Item -Path \"$reg\\.markdown\\OpenWithProgids\" -Force | Out-Null",
