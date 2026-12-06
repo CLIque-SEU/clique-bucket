@@ -6,7 +6,7 @@
     "architecture": {
         "64bit": {
             "url": "https://github.com/CLIque-SEU/velotype/releases/download/v0.7.8/velotype-v0.7.8-windows-x86_64.zip",
-            "hash": ""
+            "hash": "2fb27c241f56968483fc2aa449f7a22c5f58007fbe744c0acbfd5eedf5b7be22"
         }
     },
     "installer": {
