@@ -41,7 +41,11 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/CLIque-SEU/velotype/releases/download/v$version/velotype-v$version-windows-x86_64.zip"
+                "url": "https://github.com/CLIque-SEU/velotype/releases/download/v$version/velotype-v$version-windows-x86_64.zip",
+                "hash": {
+                    "url": "https://github.com/CLIque-SEU/velotype/releases/download/v$version/SHA256SUMS",
+                    "regex": "([a-fA-F0-9]{64})\\s+velotype-v$version-windows-x86_64\\.zip"
+                }
             }
         }
     }
