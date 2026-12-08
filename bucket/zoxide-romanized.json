@@ -1,0 +1,41 @@
+{
+  "version": "0.11.0",
+  "description": "A smarter cd command with pinyin and initials matching (romanized edition)",
+  "homepage": "https://github.com/Lineance/zoxide-romanized",
+  "license": "MIT",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/Lineance/zoxide-romanized/releases/download/v0.11.0/zoxide-0.11.0-x86_64-pc-windows-msvc.zip",
+      "hash": "369384929f49b827de17af4913efbc6b1485c433ae26a9524e6c068f0d24a9fc"
+    },
+    "arm64": {
+      "url": "https://github.com/Lineance/zoxide-romanized/releases/download/v0.11.0/zoxide-0.11.0-aarch64-pc-windows-msvc.zip",
+      "hash": "cd8765f44521e0a2a7a8ba60d14ffab8dae841395a83996cb3f7f850629ce6be"
+    }
+  },
+  "bin": [
+    [
+      "zoxide.exe",
+      "zoxide-romanized"
+    ]
+  ],
+  "checkver": "github",
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/Lineance/zoxide-romanized/releases/download/v$version/zoxide-$version-x86_64-pc-windows-msvc.zip",
+        "hash": {
+          "url": "https://github.com/Lineance/zoxide-romanized/releases/download/v$version/SHA256SUMS",
+          "regex": "([a-fA-F0-9]{64})\\s+zoxide-$version-x86_64-pc-windows-msvc\\.zip"
+        }
+      },
+      "arm64": {
+        "url": "https://github.com/Lineance/zoxide-romanized/releases/download/v$version/zoxide-$version-aarch64-pc-windows-msvc.zip",
+        "hash": {
+          "url": "https://github.com/Lineance/zoxide-romanized/releases/download/v$version/SHA256SUMS",
+          "regex": "([a-fA-F0-9]{64})\\s+zoxide-$version-aarch64-pc-windows-msvc\\.zip"
+        }
+      }
+    }
+  }
+}
