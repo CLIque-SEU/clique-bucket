@@ -12,9 +12,11 @@
   "installer": {
     "script": [
       "$reg = 'HKCU:\\Software\\Classes'",
+      "$shims = Join-Path (Split-Path (Split-Path (Split-Path $dir))) 'shims'",
+      "$exe = if (Test-Path (Join-Path $shims 'velotype.exe')) { Join-Path $shims 'velotype.exe' } else { Join-Path $dir 'velotype.exe' }",
       "New-Item -Path \"$reg\\Velotype.Markdown\\shell\\open\\command\" -Force | Out-Null",
       "Set-ItemProperty -Path \"$reg\\Velotype.Markdown\" -Name '(Default)' -Value 'Velotype Markdown Document'",
-      "Set-ItemProperty -Path \"$reg\\Velotype.Markdown\\shell\\open\\command\" -Name '(Default)' -Value ('\"' + \"$dir\\velotype.exe\" + '\" \"%1\"')",
+      "Set-ItemProperty -Path \"$reg\\Velotype.Markdown\\shell\\open\\command\" -Name '(Default)' -Value ('\"' + $exe + '\" \"%1\"')",
       "New-Item -Path \"$reg\\.md\\OpenWithProgids\" -Force | Out-Null",
       "Set-ItemProperty -Path \"$reg\\.md\\OpenWithProgids\" -Name 'Velotype.Markdown' -Value '' -Type String",
       "New-Item -Path \"$reg\\.markdown\\OpenWithProgids\" -Force | Out-Null",
