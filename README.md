@@ -14,11 +14,13 @@ scoop install clique/velotype
 | App | Description |
 | --- | ----------- |
 | velotype | Block-based Markdown editor with live preview |
+| zoxide-romanized | Smarter cd command with pinyin and initials matching (shim: `zoxide`) |
 
 ## Updating
 
 ```powershell
 scoop update clique/velotype
+scoop update clique/zoxide-romanized
 ```
 
 Versions track the GitHub releases of each app.

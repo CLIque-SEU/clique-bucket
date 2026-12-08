@@ -13,12 +13,7 @@
       "hash": "cd8765f44521e0a2a7a8ba60d14ffab8dae841395a83996cb3f7f850629ce6be"
     }
   },
-  "bin": [
-    [
-      "zoxide.exe",
-      "zoxide-romanized"
-    ]
-  ],
+  "bin": "zoxide.exe",
   "checkver": "github",
   "autoupdate": {
     "architecture": {
