@@ -5,8 +5,9 @@ A [Scoop](https://scoop.sh) bucket for CLIque-SEU applications.
 ## Install
 
 ```powershell
-scoop bucket add clique <this-repo-url>
+scoop bucket add clique https://github.com/CLIque-SEU/clique-bucket
 scoop install clique/velotype
+scoop install clique/zoxide-romanized
 ```
 
 ## Apps
@@ -14,7 +15,7 @@ scoop install clique/velotype
 | App | Description |
 | --- | ----------- |
 | velotype | Block-based Markdown editor with live preview |
-| zoxide-romanized | Smarter cd command with pinyin and initials matching (shim: `zoxide`) |
+| zoxide-romanized | Smarter z command with pinyin and initials matching |
 
 ## Updating
 
@@ -22,5 +23,3 @@ scoop install clique/velotype
 scoop update clique/velotype
 scoop update clique/zoxide-romanized
 ```
-
-Versions track the GitHub releases of each app.
